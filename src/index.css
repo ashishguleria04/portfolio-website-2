@@ -56,52 +56,53 @@ All colors MUST be HSL.
     --gradient-primary: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-2)) 100%);
     --gradient-accent: linear-gradient(135deg, hsl(var(--accent-start)) 0%, hsl(var(--accent-end)) 100%);
 
-    /* Canvas gradient for dark theme will be set in .dark */
-    --shadow-elevated: 0 12px 30px -12px hsl(var(--brand) / 0.35);
-    --shadow-glow: 0 0 40px hsl(var(--brand-2) / 0.35);
+    /* Soft, neutral elevation for light mode */
+    --shadow-elevated: 0 1px 2px hsl(0 0% 0% / 0.04), 0 16px 32px -16px hsl(0 0% 0% / 0.12);
+    --shadow-glow: 0 0 0 1px hsl(var(--brand) / 0.14), 0 20px 40px -20px hsl(var(--brand) / 0.3);
 
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 210 40% 98%;
+    --background: 0 0% 5%;
+    --foreground: 210 20% 96%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 7.5%;
+    --card-foreground: 210 20% 96%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 7.5%;
+    --popover-foreground: 210 20% 96%;
 
-    --primary: 210 40% 98%;
+    --primary: 210 20% 96%;
     --primary-foreground: 222.2 47.4% 11.2%;
 
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 0 0% 13%;
+    --secondary-foreground: 210 20% 96%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 0 0% 13%;
+    --muted-foreground: 215 12% 62%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 0 0% 13%;
+    --accent-foreground: 210 20% 96%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
     --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
+    --sidebar-background: 0 0% 7%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent: 0 0% 13%;
     --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-border: 0 0% 16%;
     --sidebar-ring: 217.2 91.2% 59.8%;
 
-    /* Canvas gradient for dark mode: black → deep blue */
-    --gradient-canvas-dark: radial-gradient(1200px circle at 20% -10%, hsl(220 15% 5%) 0%, hsl(220 40% 8%) 35%, hsl(220 60% 10%) 60%, hsl(220 70% 12%) 100%);
+    /* Deep, rich elevation for dark mode: subtle top highlight + soft cast shadow */
+    --shadow-elevated: 0 1px 0 hsl(0 0% 100% / 0.05) inset, 0 20px 40px -20px hsl(0 0% 0% / 0.8);
+    --shadow-glow: 0 0 0 1px hsl(var(--brand-2) / 0.3), 0 0 32px hsl(var(--brand-2) / 0.22);
   }
 }
 
@@ -153,26 +154,11 @@ All colors MUST be HSL.
   /* Glassmorphism utility */
   .glass { @apply bg-card/70 backdrop-blur supports-[backdrop-filter]:bg-card/50; }
 
-  /* Background FX container */
-  .fx-wrapper { position: fixed; inset: 0; pointer-events: none; z-index: -10; overflow: hidden; }
-
-  /* Decorative wave */
-  .wave { position: fixed; top: 0; left: 0; width: 100%; height: 160px; opacity: .25; mix-blend-mode: overlay; }
-
-  /* Gradient blobs */
-  .blob { position: fixed; width: 540px; height: 540px; border-radius: 9999px; filter: blur(60px); opacity: .18; mix-blend-mode: overlay; animation: drift 24s ease-in-out infinite alternate; }
-  .blob-1 { top: -12%; left: -10%; background: radial-gradient(60% 60% at 50% 50%, hsl(var(--brand)) 0%, transparent 70%); }
-  .blob-2 { bottom: -16%; right: -12%; background: radial-gradient(60% 60% at 50% 50%, hsl(var(--brand-2)) 0%, transparent 70%); animation-duration: 28s; }
-  .blob-3 { top: 28%; right: -10%; background: radial-gradient(60% 60% at 50% 50%, hsl(var(--accent-start)) 0%, transparent 70%); animation-duration: 32s; }
-
-  /* Particles */
-  .particle { position: fixed; width: 3px; height: 3px; border-radius: 9999px; background: hsl(var(--ring) / 0.18); filter: blur(.5px); animation: floaty 12s ease-in-out infinite alternate; }
-
   .bg-grid-light {
     background-color: hsl(var(--background));
     background-image:
-      linear-gradient(to right, rgba(0,0,0,0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0,0,0,0.07) 1px, transparent 1px);
+      linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
     background-size: 32px 32px;
     background-position: 0 0;
   }
@@ -180,20 +166,9 @@ All colors MUST be HSL.
   .bg-grid-dark {
     background-color: hsl(var(--background));
     background-image:
-      linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+      linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
     background-size: 32px 32px;
     background-position: 0 0;
-  }
-
-  @keyframes drift {
-    0% { transform: translate3d(0,0,0) scale(1); }
-    50% { transform: translate3d(12px,-18px,0) scale(1.05); }
-    100% { transform: translate3d(-10px,16px,0) scale(1); }
-  }
-  @keyframes floaty {
-    0% { transform: translateY(0) translateX(0); opacity: .4; }
-    50% { transform: translateY(-18px) translateX(8px); opacity: .6; }
-    100% { transform: translateY(12px) translateX(-6px); opacity: .4; }
   }
 }

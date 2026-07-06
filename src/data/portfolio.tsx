@@ -16,6 +16,7 @@ import {
 	SiJavascript,
 	SiPostgresql,
 	SiMongodb,
+	SiNextdotjs,
 } from "react-icons/si";
 
 export const SOCIALS = [
@@ -51,58 +52,82 @@ export const SOCIALS = [
 	},
 ];
 
-export const ADVANCED_PROJECTS = [
+export interface Metric {
+	label: string;
+	value: string;
+}
+
+export interface Project {
+	name: string;
+	desc: string;
+	url: string;
+	demoUrl?: string;
+	tags: string[];
+	metrics?: Metric[];
+}
+
+export const ADVANCED_PROJECTS: Project[] = [
+	{
+		name: "WealthSense AI",
+		desc: "A generative-UI financial planning assistant — instead of plain-text advice, it renders live, interactive tools (SIP calculators, expense trackers, goal cards) tailored to each user's context.",
+		url: "https://github.com/ashishguleria04/WealthSense-AI",
+		demoUrl: "https://wealthsense-ai.vercel.app",
+		tags: ["Next.js", "Tambo AI", "Tailwind", "Framer Motion"],
+	},
 	{
 		name: "Advanced B2B Billing",
-		desc: "A robust, production-ready starter kit for building B2B SaaS applications with advanced billing patterns, multi-tenancy, and team management.",
+		desc: "A production-ready starter kit for B2B SaaS — Stripe billing, multi-tenancy, and team management out of the box.",
 		url: "https://github.com/ashishguleria04/Advanced-B2B-Billing",
 		tags: ["Next.js", "Stripe", "Drizzle", "Tailwind"],
 	},
 	{
 		name: "MockSocial",
-		desc: "A powerful tool designed to create high-fidelity social media and chat mockups for developers and designers.",
+		desc: "A high-fidelity social media and chat mockup tool for developers and designers to storyboard UI fast.",
 		url: "https://github.com/ashishguleria04/MockSocial",
+		demoUrl: "https://mock-social.ashishguleria.tech/",
 		tags: ["Next.js", "Tailwind", "Framer Motion"],
+		metrics: [{ label: "GitHub Stars", value: "48" }],
 	},
 	{
 		name: "Quantalyze Habit Tracker",
 		desc: "A minimalistic habit tracker designed to optimize vitality, focus, discipline, and social connection.",
 		url: "https://github.com/ashishguleria04/quantalyze-habit-tracker",
+		demoUrl: "https://quantalyze-habit-tracker.vercel.app",
 		tags: ["React", "TypeScript", "Tailwind"],
 	},
 	{
 		name: "Curio",
-		desc: "A modern knowledge-sharing platform for curious minds to ask, answer, and discover.",
-		url: "https://github.com/ashishguleria04/Curio",
+		desc: "A sleek platform that sparks curiosity with a scrollable feed and a rabbit-hole 'Deep Dive' mode for endless exploration.",
+		url: "https://github.com/ashishguleria04/CurioDive",
 		tags: ["React", "Node.js"],
 	},
 	{
 		name: "Multimodal Vision Language Model",
-		desc: "Combines vision and language models for advanced AI applications.",
+		desc: "Combines vision and language models for advanced multimodal AI applications.",
 		url: "https://github.com/ashishguleria04/Multimodal-Vision-Language-Model",
 		tags: ["Python", "AI"],
 	},
 	{
 		name: "Project Certify",
-		desc: "A certificate generator and management tool for events and organizations.",
+		desc: "A decentralized certificate generator and verifier built on blockchain technology for tamper-proof credentialing.",
 		url: "https://github.com/ashishguleria04/Project-Certify",
-		tags: ["Python", "Flask"],
+		tags: ["Python", "Flask", "Blockchain"],
 	},
 	{
 		name: "IdeaLab",
-		desc: "A collaborative platform for brainstorming and sharing innovative ideas.",
+		desc: "A Notion-inspired collaborative workspace for organizing ideas, tasks, and projects with real-time sync.",
 		url: "https://github.com/ashishguleria04/IdeaLab",
-		tags: ["React", "Node.js"],
+		tags: ["Next.js", "Convex", "Tailwind"],
 	},
 	{
 		name: "SHEild – Women Safety at Workplaces",
-		desc: "A platform to report and address workplace safety concerns for women.",
+		desc: "An AI-driven safety tool that uses computer vision to detect incidents from CCTV feeds and sends automated alerts with snapshots and location details.",
 		url: "https://github.com/ashishguleria04/sexual-harassment",
 		tags: ["React", "Node.js"],
 	},
 ];
 
-export const INTERMEDIATE_PROJECTS = [
+export const INTERMEDIATE_PROJECTS: Project[] = [
 	{
 		name: "Login Page (Tailwind CSS)",
 		desc: "A beautiful, responsive login page built with Tailwind CSS and React.",
@@ -135,7 +160,7 @@ export const INTERMEDIATE_PROJECTS = [
 	},
 ];
 
-export const BASIC_PROJECTS = [
+export const BASIC_PROJECTS: Project[] = [
 	{
 		name: "Straight Line in Python",
 		desc: "A Python tool to plot and analyze straight lines and their equations.",
@@ -168,18 +193,47 @@ export const BASIC_PROJECTS = [
 	},
 ];
 
-export const SKILLS = [
-	{ name: "React", icon: <SiReact size={28} /> },
-	{ name: "Node.js", icon: <SiNodedotjs size={28} /> },
-	{ name: "TypeScript", icon: <SiTypescript size={28} /> },
-	{ name: "Python", icon: <SiPython size={28} /> },
-	{ name: "Flask", icon: <SiFlask size={28} /> },
-	{ name: "Tailwind CSS", icon: <SiTailwindcss size={28} /> },
-	{ name: "PostgreSQL", icon: <SiPostgresql size={28} /> },
-	{ name: "MongoDB", icon: <SiMongodb size={28} /> },
-	{ name: "Framer Motion", icon: <SiFramer size={28} /> },
-	{ name: "Git", icon: <SiGit size={28} /> },
-	{ name: "HTML5", icon: <SiHtml5 size={28} /> },
-	{ name: "CSS3", icon: <SiCss3 size={28} /> },
-	{ name: "JavaScript", icon: <SiJavascript size={28} /> },
+export interface Skill {
+	name: string;
+	icon: JSX.Element;
+}
+
+export interface SkillCategory {
+	category: string;
+	skills: Skill[];
+}
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+	{
+		category: "Languages",
+		skills: [
+			{ name: "TypeScript", icon: <SiTypescript size={20} /> },
+			{ name: "JavaScript", icon: <SiJavascript size={20} /> },
+			{ name: "Python", icon: <SiPython size={20} /> },
+		],
+	},
+	{
+		category: "Frontend",
+		skills: [
+			{ name: "React", icon: <SiReact size={20} /> },
+			{ name: "Next.js", icon: <SiNextdotjs size={20} /> },
+			{ name: "Tailwind CSS", icon: <SiTailwindcss size={20} /> },
+			{ name: "Framer Motion", icon: <SiFramer size={20} /> },
+			{ name: "HTML5", icon: <SiHtml5 size={20} /> },
+			{ name: "CSS3", icon: <SiCss3 size={20} /> },
+		],
+	},
+	{
+		category: "Backend & Data",
+		skills: [
+			{ name: "Node.js", icon: <SiNodedotjs size={20} /> },
+			{ name: "Flask", icon: <SiFlask size={20} /> },
+			{ name: "PostgreSQL", icon: <SiPostgresql size={20} /> },
+			{ name: "MongoDB", icon: <SiMongodb size={20} /> },
+		],
+	},
+	{
+		category: "Tooling",
+		skills: [{ name: "Git", icon: <SiGit size={20} /> }],
+	},
 ];

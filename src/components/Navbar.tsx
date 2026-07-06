@@ -73,12 +73,12 @@ export const Navbar = () => {
 					onClick={() => setMobileOpen(false)}
 				>
 					<span
-						className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white dark:bg-background dark:text-primary text-lg font-bold shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
+						className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary text-white dark:bg-background dark:text-primary text-lg font-mono font-bold tracking-tight shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3"
 						aria-hidden
 					>
 						AG
 					</span>
-					<span className="hidden sm:inline font-extrabold tracking-tight text-lg md:text-xl text-foreground transition-colors duration-200 group-hover:text-primary">
+					<span className="hidden sm:inline font-display font-bold tracking-tight text-lg md:text-xl text-foreground transition-colors duration-200 group-hover:text-primary">
 						Ashish Guleria
 					</span>
 				</Link>
