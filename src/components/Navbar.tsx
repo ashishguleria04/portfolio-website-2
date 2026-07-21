@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useScroll, useMotionValueEvent } from "framer-motion";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaLinkedin, FaGithub, FaBars, FaXTwitter } from "react-icons/fa6";
 import { ThemeToggle } from "./ThemeToggle";
@@ -18,7 +18,7 @@ export const Navbar = () => {
 	const [mobileOpen, setMobileOpen] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
 
-	const { scrollY } = useScroll();
+	const { scrollY, scrollYProgress } = useScroll();
 
 	useMotionValueEvent(scrollY, "change", (latest) => {
 		setScrolled(latest > 8);
@@ -198,6 +198,13 @@ export const Navbar = () => {
 				</div>
 				</div>
 			</div>
+
+			{/* Scroll progress */}
+			<motion.div
+				aria-hidden
+				className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-gradient-primary"
+				style={{ scaleX: scrollYProgress }}
+			/>
 		</header>
 	);
 };

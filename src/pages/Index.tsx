@@ -4,11 +4,11 @@ import { SEO } from "@/components/SEO";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SkillBadge } from "@/components/SkillBadge";
 import { Link, useLocation } from "react-router-dom";
-import { FileText, BookOpen } from "lucide-react";
+import { FileText, BookOpen, Mail, ArrowRight, Copy, Check } from "lucide-react";
 import avatar from "@/assets/avatar.jpg";
 import { useState, useEffect } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
-import { SOCIALS, ADVANCED_PROJECTS, INTERMEDIATE_PROJECTS, BASIC_PROJECTS, SKILL_CATEGORIES } from "@/data/portfolio";
+import { SOCIALS, STATS, ADVANCED_PROJECTS, INTERMEDIATE_PROJECTS, BASIC_PROJECTS, SKILL_CATEGORIES } from "@/data/portfolio";
 
 const MORE_PROJECTS = [...INTERMEDIATE_PROJECTS, ...BASIC_PROJECTS];
 const ALL_PROJECTS = [...ADVANCED_PROJECTS, ...MORE_PROJECTS];
@@ -43,7 +43,12 @@ const Index = () => {
 	};
 
 	return (
-		<main className="min-h-screen overflow-x-hidden bg-grid-light dark:bg-grid-dark">
+		<main className="relative min-h-screen overflow-x-hidden">
+			{/* Grid background — fixed and masked so it fades softly toward the edges */}
+			<div
+				aria-hidden
+				className="pointer-events-none fixed inset-0 -z-10 bg-grid-light dark:bg-grid-dark [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_78%)]"
+			/>
 			<SEO
 				title="Ashish Guleria | Software Engineer & Full Stack Developer"
 				description="Portfolio of Ashish Guleria: Software Engineer & Full Stack Web Developer. Projects, about, contact, and blog."
@@ -55,6 +60,13 @@ const Index = () => {
 				id="home"
 				className="container relative mx-auto pb-24 pt-24 text-center"
 			>
+				{/* Aurora glow */}
+				<div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[620px] max-w-5xl overflow-hidden">
+					<div className="absolute left-1/4 top-12 h-72 w-72 -translate-x-1/2 rounded-full bg-[hsl(var(--brand))] opacity-20 blur-[100px] dark:opacity-30" />
+					<div className="absolute right-1/4 top-0 h-72 w-72 translate-x-1/2 rounded-full bg-[hsl(var(--accent-start))] opacity-20 blur-[100px] dark:opacity-30" />
+					<div className="absolute left-1/2 top-28 h-64 w-64 -translate-x-1/2 rounded-full bg-[hsl(var(--brand-2))] opacity-15 blur-[90px]" />
+				</div>
+
 				{/* Status Badge */}
 				<motion.div
 					initial={{ opacity: 0, y: -10 }}
@@ -106,10 +118,10 @@ const Index = () => {
 					</p>
 
 					<div className="mb-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
-						<Button asChild variant="hero" size="lg" className="h-12 rounded-full px-8 text-base">
-							<a href="https://aashiishh.hashnode.dev/" target="_blank" rel="noopener noreferrer">
-								<BookOpen className="mr-2 size-4" />
-								Read The Blog
+						<Button asChild variant="hero" size="lg" className="group h-12 rounded-full px-8 text-base">
+							<a href="#projects">
+								View Projects
+								<ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-0.5" />
 							</a>
 						</Button>
 						<Button asChild variant="outline" size="lg" className="h-12 rounded-full bg-background/50 px-8 text-base backdrop-blur-sm hover:bg-background/80">
@@ -120,6 +132,12 @@ const Index = () => {
 							>
 								<FileText className="mr-2 size-4" />
 								Download Resume
+							</a>
+						</Button>
+						<Button asChild variant="ghost" size="lg" className="h-12 rounded-full px-6 text-base text-muted-foreground hover:text-primary">
+							<a href="https://aashiishh.hashnode.dev/" target="_blank" rel="noopener noreferrer">
+								<BookOpen className="mr-2 size-4" />
+								Read the Blog
 							</a>
 						</Button>
 					</div>
@@ -151,6 +169,28 @@ const Index = () => {
 					className="absolute bottom-8 left-1/2 -translate-x-1/2"
 				>
 					<div className="h-16 w-[1px] bg-gradient-to-b from-transparent via-muted-foreground/50 to-transparent"></div>
+				</motion.div>
+			</section>
+
+			{/* Stats */}
+			<section aria-label="At a glance" className="container mx-auto px-4 pb-8">
+				<motion.div
+					initial={{ opacity: 0, y: 16 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true, amount: 0.4 }}
+					transition={{ duration: 0.5, ease: "easeOut" }}
+					className="mx-auto grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border/70 bg-border/70 shadow-elevated sm:grid-cols-4"
+				>
+					{STATS.map((s) => (
+						<div key={s.label} className="bg-card/70 px-4 py-6 text-center backdrop-blur-sm">
+							<div className="animate-gradient-shift bg-[length:200%_auto] bg-gradient-to-r from-[hsl(var(--brand))] to-[hsl(var(--accent-start))] bg-clip-text font-mono text-2xl font-bold text-transparent sm:text-3xl">
+								{s.value}
+							</div>
+							<div className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
+								{s.label}
+							</div>
+						</div>
+					))}
 				</motion.div>
 			</section>
 
@@ -234,6 +274,7 @@ const Index = () => {
 			</section>
 
 			{/* Skills */}
+			<div className="border-y border-border/50 bg-card/30">
 			<section id="skills" className="container mx-auto py-16 md:py-24">
 				<SectionHeading
 					eyebrow="Toolbox"
@@ -262,6 +303,7 @@ const Index = () => {
 					))}
 				</div>
 			</section>
+			</div>
 
 			{/* About */}
 			<section id="about" className="container mx-auto py-16 md:py-24">
@@ -304,39 +346,75 @@ const Index = () => {
 			</section>
 
 			{/* Contact */}
-			<section id="contact" className="container mx-auto py-16 text-center">
+			<div className="border-t border-border/50 bg-card/30">
+			<section id="contact" className="container mx-auto py-16 text-center md:py-24">
 				<SectionHeading
 					eyebrow="Get In Touch"
 					title="Let's Connect"
 					description="Have a project in mind, or just want to say hi? I'd love to hear from you."
 				/>
-				<div className="flex flex-col items-center gap-4">
+				<div className="mx-auto max-w-2xl rounded-2xl border border-border/80 bg-card/60 p-8 shadow-elevated backdrop-blur-sm sm:p-10">
+					<div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+						<Mail className="size-6" />
+					</div>
+
 					<a
 						href="mailto:guleriaashish85@gmail.com"
-						className="cursor-pointer text-lg font-semibold underline-offset-4 transition-colors hover:text-primary hover:underline"
+						className="cursor-pointer font-mono text-lg font-semibold underline-offset-4 transition-colors hover:text-primary hover:underline sm:text-xl"
 						aria-label="Email Ashish Guleria"
-						title="Email Ashish Guleria"
+						title="Copy email to clipboard"
 						onClick={(e) => {
 							e.preventDefault();
 							handleCopyEmail();
 						}}
 					>
-						{copied ? "Copied!" : "guleriaashish85@gmail.com"}
+						{copied ? "Copied to clipboard!" : "guleriaashish85@gmail.com"}
 					</a>
-					<Button
-						size="sm"
-						variant="outline"
-						onClick={handleCopyEmail}
-						aria-label="Copy email to clipboard"
-						title="Copy email to clipboard"
-					>
-						Copy Email
-					</Button>
-				</div>
-				<div className="mt-6 text-sm text-muted-foreground">
-					I usually respond within 24 hours.
+
+					<div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+						<Button asChild variant="hero" size="lg" className="h-11 rounded-full px-7">
+							<a href="mailto:guleriaashish85@gmail.com" aria-label="Send an email">
+								<Mail className="mr-2 size-4" />
+								Email Me
+							</a>
+						</Button>
+						<Button
+							size="lg"
+							variant="outline"
+							onClick={handleCopyEmail}
+							className="h-11 rounded-full px-7"
+							aria-label="Copy email to clipboard"
+							title="Copy email to clipboard"
+						>
+							{copied ? <Check className="mr-2 size-4" /> : <Copy className="mr-2 size-4" />}
+							{copied ? "Copied" : "Copy Email"}
+						</Button>
+					</div>
+
+					<div className="mt-8 flex items-center justify-center gap-2 border-t border-border/60 pt-6">
+						{SOCIALS.map((s) => (
+							<Button
+								asChild
+								variant="ghost"
+								size="icon"
+								aria-label={s.label}
+								title={s.label}
+								className="h-10 w-10 rounded-full transition-colors hover:bg-primary/10 hover:text-primary"
+								key={s.label}
+							>
+								<a href={s.href} target="_blank" rel="noopener">
+									{s.icon}
+								</a>
+							</Button>
+						))}
+					</div>
+
+					<div className="mt-6 text-sm text-muted-foreground">
+						I usually respond within 24 hours.
+					</div>
 				</div>
 			</section>
+			</div>
 
 			<footer className="border-t py-8">
 				<div className="container mx-auto flex items-center justify-between text-sm text-muted-foreground">

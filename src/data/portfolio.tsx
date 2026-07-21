@@ -57,6 +57,14 @@ export interface Metric {
 	value: string;
 }
 
+// Credibility band shown between the hero and projects. Tweak these to taste.
+export const STATS: Metric[] = [
+	{ value: "20+", label: "Projects Built" },
+	{ value: "3+", label: "Years Coding" },
+	{ value: "6+", label: "Live Demos" },
+	{ value: "48★", label: "GitHub Stars" },
+];
+
 export interface Project {
 	name: string;
 	desc: string;
