@@ -76,6 +76,17 @@ export interface Project {
 
 export const ADVANCED_PROJECTS: Project[] = [
 	{
+		name: "Solvarch",
+		desc: "A free, open technical-interview prep platform — solve DSA problems in an in-browser Monaco editor with automated judge verdicts, plus system design and CS fundamentals, no sign-up or database required.",
+		url: "https://github.com/ashishguleria04/solvarch",
+		demoUrl: "https://solvarch.vercel.app",
+		tags: ["Next.js", "TypeScript", "Tailwind", "Framer Motion"],
+		metrics: [
+			{ label: "DSA Problems", value: "150" },
+			{ label: "Topics", value: "15" },
+		],
+	},
+	{
 		name: "WealthSense AI",
 		desc: "A generative-UI financial planning assistant — instead of plain-text advice, it renders live, interactive tools (SIP calculators, expense trackers, goal cards) tailored to each user's context.",
 		url: "https://github.com/ashishguleria04/WealthSense-AI",
