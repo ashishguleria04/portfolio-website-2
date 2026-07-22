@@ -10,8 +10,10 @@ import { useState, useEffect } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SOCIALS, STATS, ADVANCED_PROJECTS, INTERMEDIATE_PROJECTS, BASIC_PROJECTS, SKILL_CATEGORIES } from "@/data/portfolio";
 
-const MORE_PROJECTS = [...INTERMEDIATE_PROJECTS, ...BASIC_PROJECTS];
-const ALL_PROJECTS = [...ADVANCED_PROJECTS, ...MORE_PROJECTS];
+// Show the strongest handful of advanced projects up top as highlights;
+// everything else (remaining advanced + intermediate + basic) goes below.
+const HIGHLIGHT_PROJECTS = ADVANCED_PROJECTS.slice(0, 5);
+const MORE_PROJECTS = [...ADVANCED_PROJECTS.slice(5), ...INTERMEDIATE_PROJECTS, ...BASIC_PROJECTS];
 const FILTER_TAGS = ["All", "React", "Next.js", "Python", "Node.js", "Tailwind"];
 
 const Index = () => {
@@ -19,9 +21,9 @@ const Index = () => {
 	const [activeFilter, setActiveFilter] = useState("All");
 	const location = useLocation();
 
-	const filteredAdvanced = activeFilter === "All"
-		? ADVANCED_PROJECTS
-		: ADVANCED_PROJECTS.filter(p => p.tags.includes(activeFilter));
+	const filteredHighlight = activeFilter === "All"
+		? HIGHLIGHT_PROJECTS
+		: HIGHLIGHT_PROJECTS.filter(p => p.tags.includes(activeFilter));
 	const filteredMore = activeFilter === "All"
 		? MORE_PROJECTS
 		: MORE_PROJECTS.filter(p => p.tags.includes(activeFilter));
@@ -44,10 +46,10 @@ const Index = () => {
 
 	return (
 		<main className="relative min-h-screen overflow-x-hidden">
-			{/* Grid background — fixed and masked so it fades softly toward the edges */}
+			{/* Grid background — solid striped grid across the page */}
 			<div
 				aria-hidden
-				className="pointer-events-none fixed inset-0 -z-10 bg-grid-light dark:bg-grid-dark [mask-image:radial-gradient(ellipse_at_center,black_35%,transparent_78%)]"
+				className="pointer-events-none fixed inset-0 -z-10 bg-grid-light dark:bg-grid-dark"
 			/>
 			<SEO
 				title="Ashish Guleria | Software Engineer & Full Stack Developer"
@@ -60,13 +62,6 @@ const Index = () => {
 				id="home"
 				className="container relative mx-auto pb-24 pt-24 text-center"
 			>
-				{/* Aurora glow */}
-				<div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-[620px] max-w-5xl overflow-hidden">
-					<div className="absolute left-1/4 top-12 h-72 w-72 -translate-x-1/2 rounded-full bg-[hsl(var(--brand))] opacity-20 blur-[100px] dark:opacity-30" />
-					<div className="absolute right-1/4 top-0 h-72 w-72 translate-x-1/2 rounded-full bg-[hsl(var(--accent-start))] opacity-20 blur-[100px] dark:opacity-30" />
-					<div className="absolute left-1/2 top-28 h-64 w-64 -translate-x-1/2 rounded-full bg-[hsl(var(--brand-2))] opacity-15 blur-[90px]" />
-				</div>
-
 				{/* Status Badge */}
 				<motion.div
 					initial={{ opacity: 0, y: -10 }}
@@ -216,10 +211,10 @@ const Index = () => {
 					))}
 				</div>
 
-				{filteredAdvanced.length > 0 ? (
+				{filteredHighlight.length > 0 ? (
 					<motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 						<AnimatePresence mode="popLayout">
-							{filteredAdvanced.map((proj) => (
+							{filteredHighlight.map((proj) => (
 								<motion.div
 									key={proj.name}
 									layout
@@ -243,7 +238,7 @@ const Index = () => {
 				) : null}
 
 				{filteredMore.length > 0 ? (
-					<div className={filteredAdvanced.length > 0 ? "mt-16" : undefined}>
+					<div className={filteredHighlight.length > 0 ? "mt-16" : undefined}>
 						<span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
 							More Projects
 						</span>
