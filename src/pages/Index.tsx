@@ -8,6 +8,7 @@ import { FileText, BookOpen, Mail, ArrowRight, Copy, Check } from "lucide-react"
 import avatar from "@/assets/avatar.jpg";
 import { useState, useEffect } from "react";
 import { ProjectCard } from "@/components/ProjectCard";
+import { TechMarquee } from "@/components/TechMarquee";
 import { SOCIALS, STATS, ADVANCED_PROJECTS, INTERMEDIATE_PROJECTS, BASIC_PROJECTS, SKILL_CATEGORIES } from "@/data/portfolio";
 
 // Show the strongest handful of advanced projects up top as highlights;
@@ -167,8 +168,18 @@ const Index = () => {
 				</motion.div>
 			</section>
 
+			{/* Tech stack marquee */}
+			<section aria-label="Tech stack" className="border-y border-border/50 bg-card/30 py-6">
+				<div className="container mx-auto">
+					<p className="mb-4 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+						Building with
+					</p>
+					<TechMarquee />
+				</div>
+			</section>
+
 			{/* Stats */}
-			<section aria-label="At a glance" className="container mx-auto px-4 pb-8">
+			<section aria-label="At a glance" className="container mx-auto px-4 pb-8 pt-12">
 				<motion.div
 					initial={{ opacity: 0, y: 16 }}
 					whileInView={{ opacity: 1, y: 0 }}

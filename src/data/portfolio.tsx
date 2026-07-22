@@ -256,3 +256,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 		skills: [{ name: "Git", icon: <SiGit size={20} /> }],
 	},
 ];
+
+// Flat, ordered list reused by the hero tech-stack marquee — keeps skills
+// defined in a single place (SKILL_CATEGORIES).
+export const TECH_STACK: Skill[] = SKILL_CATEGORIES.flatMap((c) => c.skills);
