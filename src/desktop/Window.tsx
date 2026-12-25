@@ -128,9 +128,9 @@ export function Window({ win, active, children }: Props) {
 	};
 
 	const lights = [
-		{ label: "Close", color: "bg-[#ff5f57]", icon: X, run: () => close(id) },
-		{ label: "Minimize", color: "bg-[#febc2e]", icon: Minus, run: () => minimize(id) },
-		{ label: zoomed ? "Restore" : "Zoom", color: "bg-[#28c840]", icon: Plus, run: () => setZoomed((v) => !v), desktopOnly: true },
+		{ label: "Close", icon: X, run: () => close(id) },
+		{ label: "Minimize", icon: Minus, run: () => minimize(id) },
+		{ label: zoomed ? "Restore" : "Zoom", icon: Plus, run: () => setZoomed((v) => !v), desktopOnly: true },
 	];
 
 	return (
@@ -145,37 +145,37 @@ export function Window({ win, active, children }: Props) {
 				aria-hidden={minimized}
 				// React 18 has no typed `inert`; the spread keeps minimized windows out of tab order.
 				{...(minimized ? { inert: "" } : {})}
+				data-win
 				tabIndex={-1}
 				onPointerDownCapture={() => !active && focus(id)}
-				initial={{ opacity: 0, scale: 0.94 }}
-				animate={minimized ? { opacity: 0, scale: 0.06, ...dockOffset } : { opacity: 1, scale: 1, x: 0, y: 0 }}
-				exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.14 } }}
-				transition={{ duration: 0.32, ease: [0.3, 0.7, 0.2, 1] }}
+				initial={{ opacity: 0, scale: 0.96, rotate: -2.5, y: 34 }}
+				animate={minimized ? { opacity: 0, scale: 0.06, rotate: 25, ...dockOffset } : { opacity: 1, scale: 1, rotate: 0, x: 0, y: 0 }}
+				exit={{ opacity: 0, rotate: 3, y: 40, transition: { duration: 0.18 } }}
+				transition={minimized ? { duration: 0.3 } : { type: "spring", stiffness: 260, damping: 25 }}
 				className={cn(
-					"relative flex h-full flex-col bg-background text-foreground outline-none focus-visible:ring-0",
-					full ? "rounded-none" : "rounded-[11px]",
-					active ? "shadow-window" : "shadow-window-idle",
+					"sheet flex h-full flex-col outline-none focus-visible:ring-0",
+					active ? "[--d:11px]" : "[--d:5px]",
 				)}
 			>
 				<header
 					onPointerDown={startDrag}
 					onDoubleClick={(e) => !(e.target as HTMLElement).closest("button") && !isMobile && setZoomed((v) => !v)}
-					className={cn("relative flex h-10 shrink-0 touch-none select-none items-center border-b border-border bg-sidebar px-3.5", !full && "rounded-t-[11px]")}
+					className={cn("rule-b relative flex h-10 shrink-0 touch-none select-none items-center px-3.5 transition-opacity", !active && !isMobile && "opacity-55")}
 				>
 					<div className="group/lights z-10 flex">
 						{lights.map((l) =>
 							l.desktopOnly && isMobile ? null : (
 								<button key={l.label} type="button" aria-label={`${l.label} ${title}`} onClick={l.run} className="flex h-10 w-5 items-center justify-center max-md:w-9">
-									<span className={cn("flex size-3 items-center justify-center rounded-full max-md:size-4", active || isMobile ? l.color : "bg-foreground/20 group-hover/lights:opacity-100")}>
-										<l.icon aria-hidden strokeWidth={3.5} className="size-2 text-black/60 opacity-0 group-focus-within/lights:opacity-100 group-hover/lights:opacity-100 max-md:size-2.5 max-md:opacity-100" />
+									<span className={"flex size-[13px] items-center justify-center rounded-[52%_48%_45%_55%/50%_56%_44%_50%] border-[1.3px] border-ink max-md:size-[18px]"}>
+										<l.icon aria-hidden strokeWidth={3} className="size-2 opacity-0 group-focus-within/lights:opacity-100 group-hover/lights:opacity-100 max-md:size-2.5 max-md:opacity-100" />
 									</span>
 								</button>
 							),
 						)}
 					</div>
-					<h2 className={cn("pointer-events-none absolute inset-x-24 truncate text-center text-[13px] font-semibold", !active && "text-muted-foreground")}>{title}</h2>
+					<h2 className="pointer-events-none absolute inset-x-24 truncate text-center font-display text-[19px] italic">{title}</h2>
 				</header>
-				<div className={cn("min-h-0 flex-1 overflow-hidden", !full && "rounded-b-[11px]")}>{children}</div>
+				<div className="min-h-0 flex-1 overflow-hidden">{children}</div>
 				{!full && Object.entries(EDGES).map(([edge, cls]) => <div key={edge} onPointerDown={startResize(edge)} className={cn("absolute touch-none", cls)} />)}
 			</motion.div>
 			{/* Embedded pages swallow pointer events; cover them while dragging. */}

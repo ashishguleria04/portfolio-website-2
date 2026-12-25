@@ -5,8 +5,8 @@ import { LinkBtn } from "./parts";
 export function Resume() {
 	return (
 		<div className="flex h-full flex-col">
-			<div className="flex shrink-0 items-center gap-2 border-b border-border bg-sidebar px-3 py-2">
-				<p className="mr-auto truncate text-[13px] text-muted-foreground">Ashish Guleria Resume.pdf</p>
+			<div className="flex shrink-0 items-center gap-2 border-b border-ink/40 bg-sidebar px-3 py-2">
+				<p className="mr-auto truncate text-[15px] text-muted-foreground">Ashish Guleria Resume.pdf</p>
 				<LinkBtn href={RESUME.view}><ExternalLink aria-hidden className="size-3.5" /> Open</LinkBtn>
 				<LinkBtn href={RESUME.download} variant="primary"><Download aria-hidden className="size-3.5" /> Download</LinkBtn>
 			</div>

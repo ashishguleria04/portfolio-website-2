@@ -1,6 +1,6 @@
 # Portfolio Website
 
-My portfolio, built as a macOS-style desktop: draggable and resizable windows, a magnifying Dock, a menu bar, search (Ctrl/Cmd + K), a working terminal, and live project demos. On phones it becomes a home screen with full-screen apps.  
+My portfolio, built as a macOS-style desktop and drawn in pencil: draggable and resizable windows, a magnifying Dock, a menu bar, search (Ctrl/Cmd + K), a working terminal, and live project demos. The desktop is paper, so visitors can draw on it. It also has two desktop pets (Pointer the dog and Null the cat), an arcade, and nine hidden secrets. On phones it becomes a home screen with full-screen apps.  
 
 **Live Site:** [ashishguleria.vercel.app](https://ashishguleria.vercel.app)  
 **Repository:** [GitHub](https://github.com/ashishguleria04/portfolio-website-2)  
@@ -18,6 +18,8 @@ My portfolio, built as a macOS-style desktop: draggable and resizable windows, a
 ## Where things live
 
 - `src/data/portfolio.tsx`: all content (work, education, projects, skills, links)
+- `src/data/fun.ts`: jokes, fun facts, Instagram handles and the contents of the Trash
+- `src/desktop/pencil.ts`: the pencil itself (strokes, hatching, paper grain); `drawings.ts`, `sprites.ts` and `scene.ts` draw with it
 - `src/desktop/`: the desktop shell (windows, Dock, menu bar, search)
 - `src/desktop/apps/`: one file per app window
 

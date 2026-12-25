@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
 import { PROJECTS, SKILL_CATEGORIES, SOCIALS } from "@/data/portfolio";
 import { AppIcon, FolderIcon } from "./AppIcon";
+import { fun } from "./fun";
 import { openLink } from "./MenuBar";
 import { APP_IDS, APPS, useWindowActions } from "./windows";
 
@@ -25,12 +26,12 @@ export function Spotlight({ open: isOpen, onOpenChange }: { open: boolean; onOpe
 	return (
 		<DialogPrimitive.Root open={isOpen} onOpenChange={onOpenChange}>
 			<DialogPrimitive.Portal>
-				<DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/20" />
-				<DialogPrimitive.Content className="glass fixed left-1/2 top-[18%] z-50 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-2xl bg-white/80 shadow-window outline-none dark:bg-black/70">
+				<DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-desk/70" />
+				<DialogPrimitive.Content className="sheet !fixed left-1/2 top-[18%] z-50 w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 outline-none [--d:11px]">
 					<DialogPrimitive.Title className="sr-only">Search</DialogPrimitive.Title>
 					<DialogPrimitive.Description className="sr-only">Search apps, projects, skills and links</DialogPrimitive.Description>
-					<Command filter={match} className="bg-transparent text-current [&_[cmdk-group-heading]]:text-current [&_[cmdk-group-heading]]:opacity-70 [&_[cmdk-input-wrapper]]:border-black/10 dark:[&_[cmdk-input-wrapper]]:border-white/15">
-						<CommandInput placeholder="Search projects, skills, links" className="h-14 text-lg focus-visible:ring-0 placeholder:text-current placeholder:opacity-60" />
+					<Command filter={match} className="bg-transparent text-current [&_[cmdk-group-heading]]:text-current [&_[cmdk-group-heading]]:text-[15px] [&_[cmdk-group-heading]]:italic [&_[cmdk-group-heading]]:opacity-70 [&_[cmdk-input-wrapper]]:border-ink/50 [&_[cmdk-item]]:rounded-none [&_[cmdk-item]]:text-base">
+						<CommandInput placeholder="Search projects, skills, links" className="h-14 text-xl focus-visible:ring-0 placeholder:text-current placeholder:opacity-60" />
 						<CommandList className="max-h-[44vh]">
 							<CommandEmpty>No matches. Try a project, a language, or “contact”.</CommandEmpty>
 							<CommandGroup heading="Apps">
@@ -40,6 +41,10 @@ export function Spotlight({ open: isOpen, onOpenChange }: { open: boolean; onOpe
 										{APPS[id].title}
 									</CommandItem>
 								))}
+							</CommandGroup>
+							<CommandGroup heading="Bad ideas">
+								<CommandItem value="Flip-book mode" keywords={["party", "animate"]} onSelect={run(fun.party)}>Flip-book mode</CommandItem>
+								<CommandItem value="Empty the sharpener" keywords={["confetti", "shavings"]} onSelect={run(fun.confetti)}>Empty the sharpener</CommandItem>
 							</CommandGroup>
 							<CommandGroup heading="Projects">
 								{PROJECTS.map((p) => (

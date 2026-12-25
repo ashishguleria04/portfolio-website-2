@@ -1,10 +1,10 @@
 import { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const button = "inline-flex h-8 items-center justify-center gap-2 rounded-md px-3.5 text-[13px] font-medium transition-[filter,background-color] active:brightness-90 max-md:h-10";
+const button = "frame-sm inline-flex h-9 items-center justify-center gap-2 px-4 text-[15px] font-medium transition-transform duration-150 hover:-translate-y-0.5 hover:-rotate-[0.6deg] active:translate-y-px max-md:h-11";
 const variants = {
-	primary: "bg-primary text-primary-foreground hover:brightness-110",
-	plain: "bg-secondary text-secondary-foreground hover:bg-secondary/70",
+	primary: "bg-primary text-primary-foreground tint",
+	plain: "bg-background text-foreground hover:bg-secondary",
 };
 
 export function Btn({ variant = "plain", className, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: keyof typeof variants }) {
@@ -18,23 +18,28 @@ export function LinkBtn({ href, variant = "plain", children }: { href: string; v
 /** Source list on desktop; a horizontally scrolling strip on phones. */
 export function Sidebar({ label, items, value, onChange }: { label: string; items: { id: string; note?: ReactNode }[]; value: string; onChange: (id: string) => void }) {
 	return (
-		<nav aria-label={label} className="flex shrink-0 gap-1 overflow-auto border-border bg-sidebar p-2 max-md:border-b md:w-48 md:flex-col md:border-r">
+		<nav aria-label={label} className="flex shrink-0 gap-1 overflow-auto border-ink/40 bg-sidebar p-2.5 max-md:border-b md:w-48 md:flex-col md:border-r">
 			{items.map(({ id, note }) => (
 				<button
 					key={id}
 					type="button"
 					aria-current={id === value ? "true" : undefined}
 					onClick={() => onChange(id)}
-					className={cn("flex shrink-0 items-center justify-between gap-3 rounded-md px-2.5 py-1.5 text-left text-[13px] max-md:py-2", id === value ? "bg-primary text-primary-foreground" : "text-sidebar-foreground hover:bg-sidebar-accent")}
+					className={cn("flex shrink-0 items-center justify-between gap-3 px-3 py-1.5 text-left text-base max-md:py-2", id === value ? "tint bg-primary font-medium text-primary-foreground" : "text-sidebar-foreground hover:bg-sidebar-accent")}
 				>
 					{id}
-					{note != null && <span className="text-xs tabular-nums opacity-75">{note}</span>}
+					{note != null && <span className="text-sm italic tabular-nums">{note}</span>}
 				</button>
 			))}
 		</nav>
 	);
 }
 
+/** Bodoni's plus sign is a hairline, so borrow the text face's. */
+export function Figure({ value }: { value: string }) {
+	return <>{value.replace("+", "")}{value.includes("+") && <span className="font-sans">+</span>}</>;
+}
+
 export function Tag({ children }: { children: ReactNode }) {
-	return <li className="rounded bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{children}</li>;
+	return <li className="border-b border-ink/60 px-1 text-[14.5px] italic">{children}</li>;
 }

@@ -1,4 +1,4 @@
-import { Boxes, Database, Github, Layers, Lightbulb, Linkedin, MessageCircle, Rss, ShieldCheck } from "lucide-react";
+import { Boxes, Database, Github, Instagram, Layers, Lightbulb, Linkedin, MessageCircle, Rss, ShieldCheck } from "lucide-react";
 import type { IconType } from "react-icons";
 import { FaXTwitter } from "react-icons/fa6";
 import {
@@ -11,6 +11,8 @@ import {
 export const SOCIALS: { href: string; label: string; icon: IconType }[] = [
 	{ href: "https://www.linkedin.com/in/ashish-guleria04/", label: "LinkedIn", icon: Linkedin as IconType },
 	{ href: "https://github.com/ashishguleria04", label: "GitHub", icon: Github as IconType },
+	{ href: "https://www.instagram.com/explainedbyashish/", label: "Instagram @explainedbyashish", icon: Instagram as IconType },
+	{ href: "https://www.instagram.com/ashishjusthopesitgetsbetter/", label: "Instagram @ashishjusthopesitgetsbetter", icon: Instagram as IconType },
 	{ href: "https://x.com/ashishguleria_", label: "X (Twitter)", icon: FaXTwitter },
 	{ href: "https://leetcode.com/u/aashiishh_/", label: "LeetCode", icon: SiLeetcode },
 	{ href: "https://www.geeksforgeeks.org/user/ashishguleria04/", label: "GeeksforGeeks", icon: SiGeeksforgeeks },

@@ -4,14 +4,15 @@ import { SOCIALS } from "@/data/portfolio";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import { AppIcon, IconId } from "./AppIcon";
+import { beep } from "./fun";
 import { AppId, APPS, useWindowActions, useWindows } from "./windows";
 
-const DESKTOP_APPS: AppId[] = ["about", "experience", "projects", "skills", "resume", "terminal", "browser", "contact"];
-const MOBILE_APPS: AppId[] = ["experience", "projects", "resume", "contact"];
+const DESKTOP_APPS: AppId[] = ["about", "experience", "projects", "skills", "mic", "arcade", "terminal", "browser", "resume", "contact"];
+const MOBILE_APPS: AppId[] = ["experience", "projects", "arcade", "resume", "contact"];
 const LINKS = (["github", "linkedin"] as const).map((id) => ({ id, ...SOCIALS.find((s) => s.label.toLowerCase() === id)! }));
 
-const SIZE = 50;
-const MAX = 74;
+const SIZE = 48;
+const MAX = 76;
 const REACH = 130;
 
 interface ItemProps {
@@ -32,7 +33,7 @@ function DockItem({ id, label, mouseX, running, href, onClick }: ItemProps) {
 		return SIZE + (MAX - SIZE) * (Math.cos(d * Math.PI) + 1) * 0.5;
 	});
 	const size = useSpring(target, { stiffness: 380, damping: 30, mass: 0.2 });
-	const cls = "block size-full rounded-[23%] transition-[filter] active:brightness-75";
+	const cls = "block size-full rounded-[24%] transition-transform duration-150 active:scale-90 active:-rotate-6";
 	const icon = <AppIcon id={id} />;
 
 	return (
@@ -42,10 +43,10 @@ function DockItem({ id, label, mouseX, running, href, onClick }: ItemProps) {
 			) : (
 				<button type="button" onClick={onClick} aria-label={`Open ${label}`} className={cls}>{icon}</button>
 			)}
-			<span aria-hidden className="glass pointer-events-none absolute -top-10 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium shadow-md group-focus-within:block md:group-hover:block">
+			<span aria-hidden className="frame-sm pointer-events-none absolute -top-11 left-1/2 hidden -translate-x-1/2 whitespace-nowrap bg-background px-2.5 py-0.5 text-[15px] italic group-focus-within:block md:group-hover:block">
 				{label}
 			</span>
-			{running && <span aria-hidden className="absolute -bottom-[7px] left-1/2 size-1 -translate-x-1/2 rounded-full bg-black/70 dark:bg-white/80" />}
+			{running && <span aria-hidden className="absolute -bottom-[7px] left-1/2 h-[2px] w-5 -translate-x-1/2 -rotate-3 rounded-full bg-ink" />}
 		</motion.div>
 	);
 }
@@ -66,19 +67,23 @@ export function Dock() {
 			className="pointer-events-none absolute inset-x-0 bottom-2 z-40 flex justify-center"
 		>
 			<div
+				data-dock-bar
 				onPointerMove={(e) => e.pointerType === "mouse" && !reduced && mouseX.set(e.clientX)}
 				onPointerLeave={() => mouseX.set(Infinity)}
-				className={cn("glass pointer-events-auto flex h-[68px] items-end gap-2.5 rounded-[20px] px-2.5 pb-[9px] shadow-[0_0_0_.5px_rgb(255_255_255/.3),0_12px_36px_rgb(0_0_0/.35)]", isMobile && "gap-5 px-4")}
+				className={cn("sheet pointer-events-auto flex h-[66px] items-end gap-2 px-3 pb-[9px] [--d:6px]", isMobile && "gap-3 px-3")}
 			>
-				{(isMobile ? MOBILE_APPS : DESKTOP_APPS).map((id) => (
-					<DockItem key={id} id={id} label={APPS[id].title} mouseX={mouseX} running={wins.some((w) => w.id === id)} onClick={() => open(id)} />
+				{(isMobile ? MOBILE_APPS : DESKTOP_APPS).map((id, i) => (
+					<DockItem key={id} id={id} label={APPS[id].title} mouseX={mouseX} running={wins.some((w) => w.id === id)} onClick={() => { beep(260 + i * 55, 80); open(id); }} />
 				))}
 				{!isMobile && (
 					<>
-						<span aria-hidden className="mx-0.5 h-12 w-px self-center bg-black/20 dark:bg-white/20" />
-						{LINKS.map((l) => (
-							<DockItem key={l.id} id={l.id} label={l.label} mouseX={mouseX} href={l.href} />
-						))}
+						<span aria-hidden className="h-11 w-px rotate-2 self-center bg-ink/60 max-lg:hidden" />
+						<div className="flex items-end gap-2 max-lg:hidden">
+							{LINKS.map((l) => (
+								<DockItem key={l.id} id={l.id} label={l.label} mouseX={mouseX} href={l.href} />
+							))}
+						</div>
+						<DockItem id="trash" label={APPS.trash.title} mouseX={mouseX} running={wins.some((w) => w.id === "trash")} onClick={() => open("trash")} />
 					</>
 				)}
 			</div>
