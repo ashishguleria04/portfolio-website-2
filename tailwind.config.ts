@@ -19,14 +19,14 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ["Geist", "Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
-				display: ["Space Grotesk", "Geist", "ui-sans-serif", "system-ui", "sans-serif"],
-				mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+				sans: ["-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Inter", "Segoe UI", "Roboto", "sans-serif"],
+				mono: ["SF Mono", "JetBrains Mono", "ui-monospace", "Menlo", "monospace"],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
+				link: 'hsl(var(--link))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
 				primary: {
@@ -67,6 +67,10 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				}
+			},
+			boxShadow: {
+				window: '0 0 0 0.5px rgb(0 0 0 / .35), 0 24px 64px rgb(0 0 0 / .42)',
+				'window-idle': '0 0 0 0.5px rgb(0 0 0 / .28), 0 10px 28px rgb(0 0 0 / .26)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

@@ -10,7 +10,6 @@ import Index from "./pages/Index";
 
 const NotFound = lazy(() => import("./pages/NotFound"));
 import { ThemeProvider } from "./components/ThemeProvider";
-import { Navbar } from "./components/Navbar";
 import { inject } from "@vercel/analytics"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
@@ -26,7 +25,6 @@ const App = () => (
         <Sonner />
         <MotionConfig reducedMotion="user">
           <BrowserRouter>
-          <Navbar />
           <Routes>
             <Route path="/" element={<Index />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

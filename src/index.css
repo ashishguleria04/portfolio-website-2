@@ -2,107 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
+/* Design tokens. All colors are HSL channels, consumed through tailwind.config.ts. */
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
-    /* --foreground: 222.2 84% 2%; was 4.9% */
+    --foreground: 240 4% 12%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 240 9% 97%;
+    --card-foreground: 240 4% 12%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 240 4% 12%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 211 100% 45%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 240 7% 93%;
+    --secondary-foreground: 240 4% 12%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 240 7% 95%;
+    --muted-foreground: 240 3% 40%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 211 100% 45%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 240 6% 88%;
+    --input: 240 6% 82%;
+    --ring: 211 100% 50%;
+    --link: 211 100% 40%;
 
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-
-    /* Brand & gradients */
-    --brand: 217 91% 60%;
-    --brand-2: 224 76% 48%;
-    --accent-start: 260 84% 63%;
-    --accent-end: 294 70% 54%;
-    --gradient-primary: linear-gradient(135deg, hsl(var(--brand)) 0%, hsl(var(--brand-2)) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(var(--accent-start)) 0%, hsl(var(--accent-end)) 100%);
-
-    /* Soft, neutral elevation for light mode */
-    --shadow-elevated: 0 1px 2px hsl(0 0% 0% / 0.04), 0 16px 32px -16px hsl(0 0% 0% / 0.12);
-    --shadow-glow: 0 0 0 1px hsl(var(--brand) / 0.14), 0 20px 40px -20px hsl(var(--brand) / 0.3);
-
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --sidebar-background: 240 9% 96%;
+    --sidebar-foreground: 240 4% 20%;
+    --sidebar-primary: 211 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 6% 88%;
+    --sidebar-accent-foreground: 240 4% 12%;
+    --sidebar-border: 240 6% 88%;
+    --sidebar-ring: 211 100% 50%;
   }
 
   .dark {
-    --background: 0 0% 5%;
-    --foreground: 210 20% 96%;
+    --background: 240 4% 12%;
+    --foreground: 240 5% 95%;
 
-    --card: 0 0% 7.5%;
-    --card-foreground: 210 20% 96%;
+    --card: 240 4% 16%;
+    --card-foreground: 240 5% 95%;
 
-    --popover: 0 0% 7.5%;
-    --popover-foreground: 210 20% 96%;
+    --popover: 240 4% 16%;
+    --popover-foreground: 240 5% 95%;
 
-    --primary: 210 20% 96%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary: 211 100% 46%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 13%;
-    --secondary-foreground: 210 20% 96%;
+    --secondary: 240 4% 22%;
+    --secondary-foreground: 240 5% 95%;
 
-    --muted: 0 0% 13%;
-    --muted-foreground: 215 12% 62%;
+    --muted: 240 4% 18%;
+    --muted-foreground: 240 5% 67%;
 
-    --accent: 0 0% 13%;
-    --accent-foreground: 210 20% 96%;
+    --accent: 211 100% 46%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 62.8% 50%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 16%;
-    --input: 0 0% 16%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 0 0% 7%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 0 0% 13%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 0 0% 16%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --border: 240 4% 22%;
+    --input: 240 4% 28%;
+    --ring: 211 100% 60%;
+    --link: 211 100% 68%;
 
-    /* Deep, rich elevation for dark mode: subtle top highlight + soft cast shadow */
-    --shadow-elevated: 0 1px 0 hsl(0 0% 100% / 0.05) inset, 0 20px 40px -20px hsl(0 0% 0% / 0.8);
-    --shadow-glow: 0 0 0 1px hsl(var(--brand-2) / 0.3), 0 0 32px hsl(var(--brand-2) / 0.22);
+    --sidebar-background: 240 4% 16%;
+    --sidebar-foreground: 240 5% 88%;
+    --sidebar-primary: 211 100% 46%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4% 25%;
+    --sidebar-accent-foreground: 240 5% 95%;
+    --sidebar-border: 240 4% 22%;
+    --sidebar-ring: 211 100% 60%;
   }
 }
 
@@ -111,10 +92,7 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  html { scroll-behavior: smooth; }
-
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
     *,
     *::before,
     *::after {
@@ -126,60 +104,30 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: "cv02","cv03","cv04","cv11";
-    transition: var(--transition-smooth);
-    background-image: none;
   }
 
-  .dark body {
-    background-image: none;
-    background-attachment: initial;
-    background-size: auto;
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
   }
 }
 
 @layer utilities {
-  .bg-gradient-primary { background-image: var(--gradient-primary); }
-  .bg-gradient-accent { background-image: var(--gradient-accent); }
-  .shadow-elevated { box-shadow: var(--shadow-elevated); }
-  .shadow-glow { box-shadow: var(--shadow-glow); }
-
-  .story-link { position: relative; display: inline-block; }
-  .story-link::after {
-    content: "";
-    position: absolute;
-    left: 0; bottom: -2px; height: 2px; width: 100%;
-    background: linear-gradient(90deg, hsl(var(--brand) / 0.8), hsl(var(--brand-2) / 0.8));
-    transform: scaleX(0);
-    transform-origin: bottom right;
-    transition: transform .3s ease;
-  }
-  .story-link:hover::after, .story-link[aria-current="page"]::after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
+  /* Translucent system surfaces: menu bar, Dock, widgets, Spotlight. */
+  .glass {
+    @apply bg-white/60 text-black backdrop-blur-2xl backdrop-saturate-150 dark:bg-black/45 dark:text-white;
   }
 
-  .hover-scale { transition: transform .2s ease; }
-  .hover-scale:hover { transform: scale(1.04); }
-
-  /* Glassmorphism utility */
-  .glass { @apply bg-card/70 backdrop-blur supports-[backdrop-filter]:bg-card/50; }
-
-  .bg-grid-light {
-    background-color: hsl(var(--background));
-    background-image:
-      linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
-    background-size: 32px 32px;
-    background-position: 0 0;
-  }
-
-  .bg-grid-dark {
-    background-color: hsl(var(--background));
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
-    background-size: 32px 32px;
-    background-position: 0 0;
+  .desktop-label {
+    @apply text-white;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.75);
   }
 }

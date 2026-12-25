@@ -13,7 +13,7 @@ export const SEO = ({
   description = "Ashish Guleria's modern, responsive portfolio with projects, blog, and contact.",
   canonical,
   type = "website",
-  image = `${window.location.origin}/assets/avatar.jpg`, // Default image
+  image = `${window.location.origin}/og.jpg`, // Default image
 }: SEOProps) => {
   const url = canonical || window.location.href;
 

@@ -1,8 +1,8 @@
 # Portfolio Website
 
-A slick and professional personal portfolio website showcasing my work, skills, and projects.  
+My portfolio, built as a macOS-style desktop: draggable and resizable windows, a magnifying Dock, a menu bar, search (Ctrl/Cmd + K), a working terminal, and live project demos. On phones it becomes a home screen with full-screen apps.  
 
-**Live Site:** [ashishguleria.tech](https://ashishguleria.tech)  
+**Live Site:** [ashishguleria.vercel.app](https://ashishguleria.vercel.app)  
 **Repository:** [GitHub](https://github.com/ashishguleria04/portfolio-website-2)  
 
 ---
@@ -10,8 +10,16 @@ A slick and professional personal portfolio website showcasing my work, skills, 
 ## Tech Stack
 
 - **Frontend:** React, Vite  
-- **Styling:** Tailwind CSS  
+- **Styling:** Tailwind CSS, Framer Motion  
 - **Deployment:** Vercel  
+
+---
+
+## Where things live
+
+- `src/data/portfolio.tsx`: all content (work, education, projects, skills, links)
+- `src/desktop/`: the desktop shell (windows, Dock, menu bar, search)
+- `src/desktop/apps/`: one file per app window
 
 ---
 
