@@ -19,18 +19,14 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ["Spectral", "Georgia", "serif"],
-				display: ["Bodoni Moda", "Didot", "Georgia", "serif"],
-				hand: ["La Belle Aurore", "Bradley Hand", "cursive"],
-				mono: ["Courier Prime", "Courier New", "monospace"],
+				sans: ["Inter Tight", "Helvetica Neue", "Arial", "sans-serif"],
+				display: ["Instrument Serif", "Georgia", "serif"],
+				mono: ["Geist Mono", "Consolas", "monospace"],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
-				link: 'hsl(var(--link))',
-				ink: 'hsl(var(--ink))',
-				desk: 'hsl(var(--desk))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
 				primary: {

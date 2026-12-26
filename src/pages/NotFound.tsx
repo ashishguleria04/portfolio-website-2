@@ -1,27 +1,12 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { SEO } from "@/components/SEO";
+import { GridHero } from "@/site/bits";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-muted-foreground mb-4">Oops! Page not found</p>
-        <a href="/" className="story-link text-sm">
-          Return to Home
-        </a>
-      </div>
-    </div>
-  );
-};
+const NotFound = () => (
+	<>
+		<SEO title="Page not found | Ashish Guleria" />
+		<GridHero title="4_0_4"><p>This page doesn't exist. <Link to="/" className="underline underline-offset-4">Go home</Link></p></GridHero>
+	</>
+);
 
 export default NotFound;

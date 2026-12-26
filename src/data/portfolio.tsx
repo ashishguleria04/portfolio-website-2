@@ -1,4 +1,4 @@
-import { Boxes, Database, Github, Instagram, Layers, Lightbulb, Linkedin, MessageCircle, Rss, ShieldCheck } from "lucide-react";
+import { Boxes, Database, Github, Instagram, Layers, Linkedin, Rss } from "lucide-react";
 import type { IconType } from "react-icons";
 import { FaXTwitter } from "react-icons/fa6";
 import {
@@ -7,6 +7,7 @@ import {
 	SiNodedotjs, SiOpencv, SiPandas, SiPostgresql, SiPython, SiReact, SiRedis, SiSentry,
 	SiTailwindcss, SiTimescale, SiTypescript,
 } from "react-icons/si";
+import type { ArtName } from "@/site/pixel";
 
 export const SOCIALS: { href: string; label: string; icon: IconType }[] = [
 	{ href: "https://www.linkedin.com/in/ashish-guleria04/", label: "LinkedIn", icon: Linkedin as IconType },
@@ -21,10 +22,12 @@ export const SOCIALS: { href: string; label: string; icon: IconType }[] = [
 ];
 
 export const EMAIL = "guleriaashish85@gmail.com";
+// Sample videos live here.
+export const SAMPLES = { handle: "@explainedbyashish", href: "https://www.instagram.com/explainedbyashish/" };
 export const BLOG_URL = "https://aashiishh.hashnode.dev/";
 
 // The public copy on Drive (phone number masked). Replace the file there and
-// both the Resume window and the download button pick it up.
+// every resume link picks it up.
 const RESUME_ID = "1AfCCeVgSXvhjuefcNG3TWm5yYhpFj8uv";
 export const RESUME = {
 	view: `https://drive.google.com/file/d/${RESUME_ID}/view`,
@@ -63,6 +66,31 @@ export const WORK = {
 		"Processed 100,000+ records and synchronized 5–10 years of historical data across 5,000+ stores, enabling large-scale historical analysis and actionable business insights.",
 	],
 };
+
+/** What people can hire or message me for. `topic` preselects the contact form. */
+export const OFFERS: { topic: string; art: ArtName; title: string; desc: string; samples: boolean }[] = [
+	{
+		topic: "video",
+		art: "film",
+		title: "Animation videos for startups",
+		desc: "For founders. Tell me what your product does, and I'll help you turn it into an animated video.",
+		samples: true,
+	},
+	{
+		topic: "freelance",
+		art: "code",
+		title: "Freelance builds",
+		desc: "Data pipelines, backends, analytics dashboards and full-stack web apps, in Go, Python, TypeScript and Next.js.",
+		samples: false,
+	},
+	{
+		topic: "content",
+		art: "chat",
+		title: "Content",
+		desc: "I make videos that explain things. If there's a topic you want explained, send it over.",
+		samples: true,
+	},
+];
 
 export const EDUCATION = {
 	school: "Chandigarh Engineering College, Jhanjeri",
@@ -104,14 +132,13 @@ export interface Project {
 	tags: string[];
 	highlights?: string[];
 	featured?: boolean;
-	/** Glyph embossed on the folder; falls back to the first tag with an icon. */
-	icon?: IconType;
+	/** Small builds, listed on the Collection page instead of the home page. */
+	small?: boolean;
 }
 
 export const PROJECTS: Project[] = [
 	{
 		name: "MockSocial",
-		icon: MessageCircle as IconType,
 		desc: "A modular social-media mockup generator with AI-assisted chat generation.",
 		url: "https://github.com/ashishguleria04/MockSocial",
 		demoUrl: "https://mock-social.vercel.app/",
@@ -124,7 +151,6 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		name: "IdeaLab",
-		icon: Lightbulb as IconType,
 		desc: "A Notion-inspired productivity app with nested documents and real-time sync.",
 		url: "https://github.com/ashishguleria04/IdeaLab",
 		tags: ["Next.js", "React", "TypeScript", "Convex"],
@@ -136,7 +162,6 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		name: "SHEild",
-		icon: ShieldCheck as IconType,
 		desc: "A workplace harassment detection system built on real-time computer vision.",
 		url: "https://github.com/ashishguleria04/sexual-harassment",
 		tags: ["Python", "OpenCV", "Geolocation API"],
@@ -152,6 +177,7 @@ export const PROJECTS: Project[] = [
 		url: "https://github.com/ashishguleria04/solvarch",
 		demoUrl: "https://solvarch.vercel.app",
 		tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+		featured: true,
 	},
 	{
 		name: "WealthSense AI",
@@ -192,6 +218,7 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		name: "Login Page (Tailwind CSS)",
+		small: true,
 		desc: "A beautiful, responsive login page built with Tailwind CSS and React.",
 		url: "https://github.com/ashishguleria04/loginpage-tailwindcss",
 		tags: ["React", "Tailwind CSS"],
@@ -216,36 +243,42 @@ export const PROJECTS: Project[] = [
 	},
 	{
 		name: "Simple Ad Blocker",
+		small: true,
 		desc: "A lightweight browser extension to block intrusive ads.",
 		url: "https://github.com/ashishguleria04/simple-ad-blocker",
 		tags: ["JavaScript", "Extension"],
 	},
 	{
 		name: "Straight Line in Python",
+		small: true,
 		desc: "A Python tool to plot and analyze straight lines and their equations.",
 		url: "https://github.com/ashishguleria04/Straight-Line-In-Python",
 		tags: ["Python"],
 	},
 	{
 		name: "Python QR Code Generator",
+		small: true,
 		desc: "Generate QR codes easily with this Python-based tool.",
 		url: "https://github.com/ashishguleria04/python-QR-Code-Generator",
 		tags: ["Python"],
 	},
 	{
 		name: "Python Chatbot",
+		small: true,
 		desc: "An interactive chatbot built in Python for basic conversations.",
 		url: "https://github.com/ashishguleria04/Python-Chatbot",
 		tags: ["Python"],
 	},
 	{
 		name: "Snake Game",
+		small: true,
 		desc: "Classic snake game recreated in Python with a modern UI.",
 		url: "https://github.com/ashishguleria04/snake-game",
 		tags: ["Python"],
 	},
 	{
 		name: "Odin Landing Page",
+		small: true,
 		desc: "A clean and responsive landing page project for The Odin Project curriculum.",
 		url: "https://github.com/ashishguleria04/odin-landing-page",
 		tags: ["HTML", "CSS"],
