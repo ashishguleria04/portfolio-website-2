@@ -14,7 +14,7 @@ import ProjectPage from "./pages/ProjectPage";
 import { Layout } from "./site/Layout";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { Analytics } from "@vercel/analytics/react"
-import { SpeedInsights } from "@vercel/speed-insights/next"
+import { SpeedInsights } from "@vercel/speed-insights/react"
 
 
 const queryClient = new QueryClient();
@@ -41,6 +41,7 @@ const App = () => (
         </BrowserRouter>
         </MotionConfig>
         <Analytics />
+        <SpeedInsights />
       </TooltipProvider>
     </ThemeProvider>
   </QueryClientProvider>
