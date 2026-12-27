@@ -13,7 +13,7 @@ import NotFound from "./pages/NotFound";
 import ProjectPage from "./pages/ProjectPage";
 import { Layout } from "./site/Layout";
 import { ThemeProvider } from "./components/ThemeProvider";
-import { inject } from "@vercel/analytics"
+import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
 
@@ -40,6 +40,7 @@ const App = () => (
           </Routes>
         </BrowserRouter>
         </MotionConfig>
+        <Analytics />
       </TooltipProvider>
     </ThemeProvider>
   </QueryClientProvider>
